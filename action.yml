@@ -1,0 +1,47 @@
+name: mcp-guard
+description: Scan MCP server configs and tool manifests for tool poisoning, leaked secrets and risky launch settings.
+author: Khali Jenkins
+branding:
+  icon: shield
+  color: purple
+
+inputs:
+  paths:
+    description: Space-separated MCP config files and/or tool manifests (*.tools.json) to scan.
+    default: ".mcp.json"
+  fail-on:
+    description: Fail the job at or above this severity (critical, high, medium, low, none).
+    default: high
+  sarif:
+    description: Also upload results to GitHub code scanning (needs security-events write permission).
+    default: "true"
+
+runs:
+  using: composite
+  steps:
+    - uses: actions/setup-python@v5
+      with:
+        python-version: "3.12"
+    - shell: bash
+      run: pip install --quiet "${{ github.action_path }}"
+    - id: scan
+      shell: bash
+      run: |
+        configs=(); manifests=()
+        for p in ${{ inputs.paths }}; do
+          [ -e "$p" ] || continue
+          case "$p" in *.tools.json) manifests+=(--manifest "$p");; *) configs+=("$p");; esac
+        done
+        set +e
+        mcp-guard scan "${configs[@]}" "${manifests[@]}" --format markdown -o mcp-guard.md --fail-on "${{ inputs.fail-on }}"
+        code=$?
+        mcp-guard scan "${configs[@]}" "${manifests[@]}" --format sarif -o mcp-guard.sarif --fail-on none
+        cat mcp-guard.md >> "$GITHUB_STEP_SUMMARY"
+        echo "exit-code=$code" >> "$GITHUB_OUTPUT"
+    - if: inputs.sarif == 'true'
+      uses: github/codeql-action/upload-sarif@v3
+      with:
+        sarif_file: mcp-guard.sarif
+        category: mcp-guard
+    - shell: bash
+      run: exit ${{ steps.scan.outputs.exit-code }}

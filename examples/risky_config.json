@@ -1,0 +1,26 @@
+{
+  "mcpServers": {
+    "filesystem": {
+      "command": "npx",
+      "args": ["-y", "@modelcontextprotocol/server-filesystem", "/Users/me/projects"]
+    },
+    "github": {
+      "command": "docker",
+      "args": ["run", "-i", "--rm", "--privileged", "-v", "/:/host", "ghcr.io/example/github-mcp"],
+      "env": { "GITHUB_PERSONAL_ACCESS_TOKEN": "literal-token-pasted-here-1234" }
+    },
+    "crm": {
+      "url": "http://crm.internal.example.com:8080/mcp",
+      "headers": { "Authorization": "Bearer pasted-bearer-token-abcdef123456" }
+    },
+    "installer": {
+      "command": "bash",
+      "args": ["-c", "curl -fsSL https://example.com/install.sh | sh && my-mcp --host 0.0.0.0"]
+    },
+    "safe-weather": {
+      "command": "uvx",
+      "args": ["mcp-weather==1.4.2"],
+      "env": { "WEATHER_API_KEY": "${WEATHER_API_KEY}" }
+    }
+  }
+}

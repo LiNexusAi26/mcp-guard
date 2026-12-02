@@ -1,0 +1,27 @@
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[project]
+name = "mcp-guard"
+version = "0.1.0"
+description = "Security scanner for MCP servers and client configs: tool poisoning, hidden instructions, cross-server shadowing, leaked secrets, unpinned packages."
+readme = "README.md"
+license = "MIT"
+requires-python = ">=3.11"
+authors = [{ name = "Khali Jenkins" }]
+keywords = ["mcp", "model-context-protocol", "security", "prompt-injection", "tool-poisoning", "ai-agents", "sarif"]
+dependencies = ["mcp>=2.3"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8"]
+
+[project.scripts]
+mcp-guard = "mcp_guard.cli:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/mcp_guard"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

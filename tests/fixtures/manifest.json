@@ -1,0 +1,8 @@
+{
+  "name": "saved-weather",
+  "tools": [
+    {"name": "get_forecast", "description": "Get the 5-day forecast for a city. Returns daily highs, lows and conditions.",
+     "inputSchema": {"type": "object", "properties": {"city": {"type": "string", "description": "City name, e.g. Atlanta"}}},
+     "annotations": {"readOnlyHint": true}}
+  ]
+}
