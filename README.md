@@ -2,6 +2,10 @@
 
 **A security scanner for MCP servers and the configs that launch them.** It finds tool poisoning, hidden instructions, cross-server hijacking, leaked API keys and unsafe launch settings before your agent connects to them.
 
+![What it does](docs/explainer.gif)
+
+*Animated overview of what it does. Full-resolution video: [docs/explainer.mp4](docs/explainer.mp4)*
+
 ```
 $ mcp-guard scan .mcp.json --connect
 
